@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truing Hairsprings — Round &amp; Flat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060809;
+  --surface:#0a0e12;
+  --card:#101820;
+  --card2:#162030;
+  --border:rgba(64,160,200,.08);
+  --border2:rgba(64,160,200,.15);
+  --bright:#e8f4f8;
+  --text:#b8ccd8;
+  --sub:#6090a8;
+  --dim:#284458;
+  --teal:#40a0c8;
+  --teal-dim:rgba(64,160,200,.10);
+  --teal-mid:rgba(64,160,200,.20);
+  --gold:#c8a840;
+  --gold-dim:rgba(200,168,64,.10);
+  --rose:#c06878;
+  --rose-dim:rgba(192,104,120,.10);
+  --amber:#c08838;
+  --amber-dim:rgba(192,136,56,.10);
+  --sage:#50a870;
+  --sage-dim:rgba(80,168,112,.10);
+  --violet:#9068c0;
+  --violet-dim:rgba(144,104,192,.10);
+  --sw:272px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;font-weight:300;font-size:16px;line-height:1.78;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 25% at 50% -5%,rgba(64,160,200,.055) 0%,transparent 65%);pointer-events:none;z-index:0;}
+.app{display:grid;grid-template-columns:var(--sw) 1fr;height:100vh;overflow:hidden;position:relative;z-index:1;}
+
+.sidebar{background:var(--surface);border-right:1px solid var(--border2);display:flex;flex-direction:column;overflow:hidden;}
+.sb-head{padding:22px 18px 0;flex-shrink:0;}
+.sb-icon{width:24px;height:24px;margin-bottom:10px;background:conic-gradient(from 0deg,var(--teal),#0a4060,#183040,var(--teal));border-radius:50%;box-shadow:0 0 10px rgba(64,160,200,.35);}
+.sb-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--bright);line-height:1.3;letter-spacing:.4px;margin-bottom:3px;}
+.sb-sub{font-family:'DM Mono',monospace;font-size:8px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;line-height:1.6;}
+.sb-rule{height:1px;background:linear-gradient(90deg,var(--teal-mid),transparent);margin:14px 0 6px;}
+.sb-nav{flex:1;overflow-y:auto;padding:0 10px 12px;}
+.sb-nav::-webkit-scrollbar{width:2px;}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(64,160,200,.22);}
+.sb-grp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);padding:14px 8px 5px;}
+.sb-item{padding:7px 10px;border-radius:3px;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:13.5px;color:var(--sub);display:flex;align-items:flex-start;gap:8px;transition:all .13s;line-height:1.35;}
+.sb-item:hover{background:var(--teal-dim);color:var(--text);}
+.sb-item.active{background:var(--teal-mid);color:var(--bright);font-weight:600;}
+.sb-n{font-family:'DM Mono',monospace;font-size:8.5px;color:var(--dim);flex-shrink:0;margin-top:2px;}
+.sb-item.active .sb-n{color:var(--teal);}
+.sb-foot{padding:12px 18px;border-top:1px solid var(--border2);flex-shrink:0;}
+.sb-foot p{font-size:10px;color:var(--sub);line-height:1.7;font-family:'DM Mono',monospace;}
+
+.main{overflow-y:auto;}
+.main::-webkit-scrollbar{width:3px;}
+.main::-webkit-scrollbar-thumb{background:rgba(64,160,200,.16);}
+.panel{display:none;padding:38px 46px 70px;max-width:880px;}
+.panel.active{display:block;}
+
+.ph{margin-bottom:28px;}
+.ph-eye{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
+.ph h1{font-family:'Cinzel',serif;font-size:30px;font-weight:700;color:var(--bright);line-height:1.1;margin-bottom:10px;letter-spacing:.4px;}
+.ph h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;color:var(--teal);font-size:32px;}
+.ph p{font-size:15.5px;color:var(--text);max-width:630px;line-height:1.82;}
+.ph-rule{height:1px;background:linear-gradient(90deg,rgba(64,160,200,.38),rgba(200,168,64,.12),transparent);margin-top:22px;}
+
+.sdiv{display:flex;align-items:center;gap:12px;margin:28px 0 14px;}
+.sdiv-tag{font-family:'DM Mono',monospace;font-size:7.5px;background:var(--teal-dim);color:var(--teal);border:1px solid rgba(64,160,200,.2);border-radius:2px;padding:2px 7px;flex-shrink:0;letter-spacing:2px;text-transform:uppercase;}
+.sdiv-tag.gold{background:var(--gold-dim);color:var(--gold);border-color:rgba(200,168,64,.2);}
+.sdiv-tag.rose{background:var(--rose-dim);color:var(--rose);border-color:rgba(192,104,120,.2);}
+.sdiv-tag.amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(192,136,56,.2);}
+.sdiv-tag.sage{background:var(--sage-dim);color:var(--sage);border-color:rgba(80,168,112,.2);}
+.sdiv-tag.violet{background:var(--violet-dim);color:var(--violet);border-color:rgba(144,104,192,.2);}
+.sdiv-line{flex:1;height:1px;background:var(--border2);}
+.sdiv-text{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);flex-shrink:0;}
+
+.prose{font-size:15.5px;color:var(--text);line-height:1.85;margin:10px 0;}
+.prose strong{color:var(--bright);font-weight:600;}
+
+.callout{border-left:2px solid var(--teal);padding:12px 16px;background:var(--teal-dim);border-radius:0 4px 4px 0;margin:12px 0;font-size:14.5px;color:var(--text);line-height:1.78;}
+.callout.gold{border-color:var(--gold);background:var(--gold-dim);}
+.callout.rose{border-color:var(--rose);background:var(--rose-dim);}
+.callout.amber{border-color:var(--amber);background:var(--amber-dim);}
+.callout.sage{border-color:var(--sage);background:var(--sage-dim);}
+.callout.violet{border-color:var(--violet);background:var(--violet-dim);}
+.callout strong{color:var(--bright);font-weight:600;}
+
+.warn{background:var(--rose-dim);border:1px solid rgba(192,104,120,.2);border-radius:4px;padding:13px 16px;margin:12px 0;display:flex;gap:10px;}
+.warn-icon{color:var(--rose);flex-shrink:0;font-size:13px;margin-top:3px;}
+.warn-text{font-size:14.5px;color:var(--text);line-height:1.75;}
+.warn-text strong{color:var(--rose);font-weight:600;}
+
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;margin:13px 0;}
+.cg-card{background:var(--card);border:1px solid var(--border2);border-radius:4px;overflow:hidden;}
+.cg-head{padding:8px 13px;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;}
+.cg-head.teal{background:var(--teal-dim);color:var(--teal);border-bottom:1px solid rgba(64,160,200,.12);}
+.cg-head.gold{background:var(--gold-dim);color:var(--gold);border-bottom:1px solid rgba(200,168,64,.12);}
+.cg-head.rose{background:var(--rose-dim);color:var(--rose);border-bottom:1px solid rgba(192,104,120,.12);}
+.cg-head.amber{background:var(--amber-dim);color:var(--amber);border-bottom:1px solid rgba(192,136,56,.12);}
+.cg-head.sage{background:var(--sage-dim);color:var(--sage);border-bottom:1px solid rgba(80,168,112,.12);}
+.cg-head.violet{background:var(--violet-dim);color:var(--violet);border-bottom:1px solid rgba(144,104,192,.12);}
+.cg-body{padding:11px 13px;font-size:14.5px;color:var(--text);line-height:1.75;}
+.cg-body strong{color:var(--bright);}
+
+/* Hairspring SVG diagrams */
+.hs-diagram{background:var(--card);border:1px solid var(--border2);border-radius:4px;padding:16px;margin:13px 0;}
+.hs-diagram-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
+.hs-svg-row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+.hs-svg-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.hs-svg-caption{font-family:'DM Mono',monospace;font-size:9px;color:var(--sub);letter-spacing:1px;text-align:center;}
+.hs-svg-caption.teal{color:var(--teal);}
+.hs-svg-caption.rose{color:var(--rose);}
+
+/* Example cards — the worked examples */
+.example-list{display:flex;flex-direction:column;gap:10px;margin:13px 0;}
+.example-card{background:var(--card);border:1px solid var(--border2);border-radius:4px;overflow:hidden;}
+.example-head{padding:9px 16px;display:flex;align-items:center;gap:12px;}
+.example-head.inward{background:var(--rose-dim);border-bottom:1px solid rgba(192,104,120,.14);}
+.example-head.outward{background:var(--sage-dim);border-bottom:1px solid rgba(80,168,112,.14);}
+.example-head.both{background:var(--amber-dim);border-bottom:1px solid rgba(192,136,56,.14);}
+.example-head.double{background:var(--violet-dim);border-bottom:1px solid rgba(144,104,192,.14);}
+.ex-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);}
+.ex-num.inward{color:var(--rose);}
+.ex-num.outward{color:var(--sage);}
+.ex-num.both{color:var(--amber);}
+.ex-num.double{color:var(--violet);}
+.ex-title{font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;color:var(--bright);letter-spacing:.3px;}
+.example-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.ex-col{padding:13px 16px;}
+.ex-col:first-child{border-right:1px solid var(--border);}
+.ex-col-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);margin-bottom:7px;}
+.ex-text{font-size:14px;color:var(--text);line-height:1.72;}
+.ex-text strong{color:var(--bright);font-weight:600;}
+.ex-text em{color:var(--teal);font-style:italic;}
+
+/* 90° rule visual */
+.rule-box{background:var(--card);border:1px solid var(--border2);border-radius:4px;padding:16px;margin:13px 0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;}
+.rule-svg{flex-shrink:0;}
+.rule-text{}
+.rule-title{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--bright);margin-bottom:6px;letter-spacing:.3px;}
+.rule-body{font-size:14.5px;color:var(--text);line-height:1.73;}
+.rule-body strong{color:var(--bright);}
+
+/* Tool cards */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0;}
+.tool-card{background:var(--card);border:1px solid var(--border2);border-radius:4px;padding:13px;}
+.tool-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--bright);margin-bottom:3px;letter-spacing:.3px;}
+.tool-sub{font-family:'DM Mono',monospace;font-size:8px;color:var(--sub);letter-spacing:1px;margin-bottom:7px;}
+.tool-body{font-size:14px;color:var(--text);line-height:1.7;}
+.tool-body strong{color:var(--bright);}
+
+/* Step list */
+.step-list{display:flex;flex-direction:column;gap:6px;margin:13px 0;}
+.step-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--border2);border-radius:4px;padding:12px 16px;align-items:flex-start;}
+.step-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--teal);min-width:22px;margin-top:3px;flex-shrink:0;}
+.step-title{font-size:12px;color:var(--bright);font-weight:600;margin-bottom:4px;line-height:1.35;font-family:'Cinzel',serif;letter-spacing:.3px;}
+.step-detail{font-size:14.5px;color:var(--text);line-height:1.75;}
+.step-detail strong{color:var(--bright);font-weight:600;}
+
+/* Two-type fault map */
+.fault-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0;}
+.fp-card{background:var(--card);border:1px solid var(--border2);border-radius:4px;overflow:hidden;}
+.fp-head{padding:8px 13px;font-family:'DM Mono',monospace;font-size:7.5px;letter-spacing:2px;text-transform:uppercase;}
+.fp-head.rose{background:var(--rose-dim);color:var(--rose);border-bottom:1px solid rgba(192,104,120,.14);}
+.fp-head.sage{background:var(--sage-dim);color:var(--sage);border-bottom:1px solid rgba(80,168,112,.14);}
+.fp-body{padding:11px 13px;font-size:14px;color:var(--text);line-height:1.73;}
+.fp-body strong{color:var(--bright);}
+
+/* Needle position note */
+.needle-box{background:var(--card2);border:1px solid var(--border2);border-radius:4px;padding:14px;margin:12px 0;display:flex;gap:14px;align-items:flex-start;}
+.needle-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.needle-text{font-size:14.5px;color:var(--text);line-height:1.73;}
+.needle-text strong{color:var(--bright);}
+
+.hamburger{display:none;position:fixed;top:14px;left:14px;z-index:100;background:var(--card);border:1px solid var(--border2);border-radius:3px;padding:8px 10px;cursor:pointer;color:var(--teal);font-size:16px;}
+@media(max-width:820px){
+  .app{grid-template-columns:1fr;}
+  .sidebar{position:fixed;left:-100%;top:0;height:100vh;width:272px;z-index:99;transition:left .25s;}
+  .sidebar.open{left:0;}
+  .hamburger{display:block;}
+  .panel{padding:22px 18px 60px;}
+  .main{padding-top:50px;}
+  .example-body{grid-template-columns:1fr;}
+  .fault-pair{grid-template-columns:1fr;}
+  .tool-grid{grid-template-columns:1fr;}
+  .rule-box{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<div class="app">
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="sb-icon"></div>
+    <div class="sb-title">Truing Hairsprings<br>Round &amp; Flat</div>
+    <div class="sb-sub">Coil Spacing · Plane · Technique</div>
+    <div class="sb-rule"></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-grp">Part 1 — In the Round</div>
+    <div class="sb-item active" onclick="nav(this,'p0')"><span class="sb-n">01</span>What "Out of Round" Means</div>
+    <div class="sb-item" onclick="nav(this,'p1')"><span class="sb-n">02</span>The 90° Rule — Finding the Bend</div>
+    <div class="sb-item" onclick="nav(this,'p2')"><span class="sb-n">03</span>Tools — Holder, Tweezers &amp; Needle</div>
+    <div class="sb-item" onclick="nav(this,'p3')"><span class="sb-n">04</span>Setup &amp; Orientation</div>
+    <div class="sb-item" onclick="nav(this,'p4')"><span class="sb-n">05</span>Needle Placement Rules</div>
+
+    <div class="sb-grp">Worked Examples — Round</div>
+    <div class="sb-item" onclick="nav(this,'p5')"><span class="sb-n">06</span>Example 1 — Close Point, Pull Outward</div>
+    <div class="sb-item" onclick="nav(this,'p6')"><span class="sb-n">07</span>Example 2 — Close &amp; Wide Point, Push Out</div>
+    <div class="sb-item" onclick="nav(this,'p7')"><span class="sb-n">08</span>Example 3 — Bent Outward, Push In</div>
+    <div class="sb-item" onclick="nav(this,'p8')"><span class="sb-n">09</span>Example 4 — Bend in Middle of Body</div>
+    <div class="sb-item" onclick="nav(this,'p9')"><span class="sb-n">10</span>Example 5 — Opposite of Example 4</div>
+    <div class="sb-item" onclick="nav(this,'p10')"><span class="sb-n">11</span>Example 6 — Two Bends, Inside First</div>
+
+    <div class="sb-grp">Part 2 — In the Flat</div>
+    <div class="sb-item" onclick="nav(this,'p11')"><span class="sb-n">12</span>What "Out of Flat" Means</div>
+    <div class="sb-item" onclick="nav(this,'p12')"><span class="sb-n">13</span>Tools for Flat Correction</div>
+    <div class="sb-item" onclick="nav(this,'p13')"><span class="sb-n">14</span>The Flat Correction Procedure</div>
+  </nav>
+  <div class="sb-foot"><p>Hairspring Work<br>Truing in the Round &amp; Flat<br>Six Examples · Complete Reference</p></div>
+</aside>
+
+<main class="main">
+
+<!-- 01 WHAT OUT OF ROUND MEANS -->
+<div class="panel active" id="p0">
+  <div class="ph">
+    <div class="ph-eye">In the Round · Section 01</div>
+    <h1>What <em>"Out of Round"</em> Means</h1>
+    <p>A hairspring is out of round when the spaces between the coils are unequal. All out-of-round conditions share the same root cause: a bend somewhere in the spring — and all bends follow the same geometric rule for locating them.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="cg">
+    <div class="cg-card"><div class="cg-head teal">The Fault</div><div class="cg-body">Unequal spacing between coils — some coils too close, others too wide. Caused by a <strong>physical bend</strong> in the spring material at a specific location.</div></div>
+    <div class="cg-card"><div class="cg-head rose">The Effect</div><div class="cg-body">The bend <strong>shortens the active length</strong> of the hairspring. A shorter active length means the spring oscillates faster → <strong>rate increase</strong>. The watch will run fast, and the fault will show as a positional error since the geometry changes with orientation.</div></div>
+    <div class="cg-card"><div class="cg-head gold">The Rule</div><div class="cg-body">The bend is <strong>always 90°</strong> from the point of greatest coil spacing error — either the closest point or the widest point between coils. This relationship is the key to locating every out-of-round fault.</div></div>
+  </div>
+
+  <div class="callout"><strong>Out of round is a rate fault, not just an aesthetic one.</strong> An out-of-round spring that looks almost symmetrical may still produce a measurable rate increase — the coil shortening effect is present even when the visual error is subtle.</div>
+</div>
+
+<!-- 02 THE 90° RULE -->
+<div class="panel" id="p1">
+  <div class="ph">
+    <div class="ph-eye">In the Round · Section 02</div>
+    <h1>The 90° Rule — <em>Finding the Bend</em></h1>
+    <p>Before any correction can be made, the bend must be located precisely. Adjusting the wrong location creates a second bend instead of correcting the first — making the spring worse and requiring multiple corrections.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="rule-box">
+    <svg class="rule-svg" width="130" height="130" viewBox="0 0 130 130">
+      <!-- Spiral approximation -->
+      <g transform="translate(65,65)">
+        <!-- Correct coils - evenly spaced on left/top/bottom -->
+        <path d="M 0,0 m 8,0 a 8,8 0 1,1 0,-0.01" fill="none" stroke="rgba(64,160,200,.25)" stroke-width="1"/>
+        <path d="M 0,0 m 16,0 a 16,16 0 1,1 0,-0.01" fill="none" stroke="rgba(64,160,200,.25)" stroke-width="1"/>
+        <path d="M 0,0 m 24,0 a 24,24 0 1,1 0,-0.01" fill="none" stroke="rgba(64,160,200,.25)" stroke-width="1"/>
+        <path d="M 0,0 m 32,0 a 32,32 0 1,1 0,-0.01" fill="none" stroke="rgba(64,160,200,.25)" stroke-width="1"/>
+        <path d="M 0,0 m 40,0 a 40,40 0 1,1 0,-0.01" fill="none" stroke="rgba(64,160,200,.25)" stroke-width="1"/>
+        <!-- Annotations -->
+        <text x="42" y="3" font-family="DM Mono" font-size="8" fill="rgba(192,168,64,.9)" letter-spacing="1">A</text>
+        <text x="-3" y="-42" font-family="DM Mono" font-size="8" fill="rgba(192,104,120,.9)" letter-spacing="1">B</text>
+        <!-- 90° arc indicator -->
+        <path d="M 38,0 A 38,38 0 0,1 0,-38" fill="none" stroke="rgba(200,168,64,.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="18" y="-16" font-family="DM Mono" font-size="7.5" fill="rgba(200,168,64,.7)">90°</text>
+        <!-- Center dot -->
+        <circle cx="0" cy="0" r="2" fill="var(--teal)" opacity=".6"/>
+      </g>
+    </svg>
+    <div class="rule-text">
+      <div class="rule-title">The 90° Relationship</div>
+      <div class="rule-body">
+        <strong>Point A</strong> (gold) — where the coil spacing error is at its maximum (closest or widest point).<br><br>
+        <strong>Point B</strong> (rose) — the location of the actual bend, always exactly <strong>90° from point A</strong>.<br><br>
+        Start inside the spring where spacing is correct. Follow the coils outward. The moment spacing starts changing, you are approaching point A. The bend (point B) is 90° back from there.
+      </div>
+    </div>
+  </div>
+
+  <div class="warn"><span class="warn-icon">⚠</span><div class="warn-text"><strong>Spend the time to locate the bend precisely.</strong> Adjusting at the wrong spot creates a second bend — the spring then has two faults instead of one and requires multiple corrections to unwind. Precise location is more important than the speed of the correction itself.</div></div>
+
+  <div class="callout gold"><strong>How to trace it:</strong> start at the point where coil spacing is correct and follow the coils outward. The spacing will start to change — either narrowing or widening. The point of maximum change is point A. The bend is 90° from that point.</div>
+</div>
+
+<!-- 03 TOOLS -->
+<div class="panel" id="p2">
+  <div class="ph">
+    <div class="ph-eye">In the Round · Section 03</div>
+    <h1>Tools — Holder, Tweezers <em>&amp; Needle</em></h1>
+    <p>Three tools are needed for truing in the round: a surface to hold the spring, holding tweezers, and a needle. All three have specific requirements that directly affect the quality of the correction.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-name">Bergeon 30108 Holder</div>
+      <div class="tool-sub">Preferred holding surface</div>
+      <div class="tool-body">A thick ring with a piece of glass pressed into the top, with a hole in the centre for the collet. The thick ring raises the glass far enough off the bench that <strong>the spring casts no shadow</strong> — critical for seeing coil spacing clearly. No frosting needed on the glass.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Frosted Plate Glass</div>
+      <div class="tool-sub">Alternative surface</div>
+      <div class="tool-body">A piece of plate glass frosted on one side. The spring rests on the <strong>smooth side</strong>. The frosting on the underside cuts down the shadows cast by the spring coils. Functional but the Bergeon holder is preferred for shadow elimination.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Dumont Style #6 Holding Tweezers</div>
+      <div class="tool-sub">Preferred holding tweezers</div>
+      <div class="tool-body">Allows hands to rest on the bench for steady hold and unobstructed view. <strong>Anti-magnetic, dedicated to hairspring work only.</strong> All sharp corners on the inside of the jaws must be removed and slightly rounded — then the tips polished inside and outside to a smooth finish. Sharp jaw edges can damage the spring.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Hairspring Needle</div>
+      <div class="tool-sub">Made from sewing needle</div>
+      <div class="tool-body">A sewing needle with a slight bend heated into the tip, mounted in pegwood with superglue, filed to a point, then <strong>polished to a mirror finish</strong>. Vintage hairspring tool sets also work. The needle must be smooth — any roughness catches or damages the coil during adjustment.</div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Tweezer preparation is not optional.</strong> The inside jaw edges must be rounded and polished before use on a hairspring — sharp edges will mark or cut the spring. Once prepared, these tweezers should be reserved exclusively for hairspring work.</div>
+</div>
+
+<!-- 04 SETUP & ORIENTATION -->
+<div class="panel" id="p3">
+  <div class="ph">
+    <div class="ph-eye">In the Round · Section 04</div>
+    <h1>Setup <em>&amp; Orientation</em></h1>
+    <p>Correct setup before making any correction ensures the bend is at a known position relative to your hands. The reticle crosshair and the position of the bend in your field of view are not arbitrary.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="step-list">
+    <div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">Place the Spring on the Holder</div><div class="step-detail">Set the hairspring on the Bergeon 30108 holder (or smooth side of frosted glass). The collet seats in the centre hole.</div></div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">Centre Using the Reticle Crosshair</div><div class="step-detail">Using the reticle lens in the microscope, centre the two crosshair lines over the centre of the hairspring (or the collet, whichever is more concentric). This gives a true reference point for all angular measurements.</div></div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">Rotate Until One Line Is Through the Problem Point</div><div class="step-detail">Turn the spring (not the microscope) until one crosshair line passes through the centre of the closest or widest spacing — point A. With the horizontal line through point A, point B (the bend) is now <strong>90° from the line</strong>, positioned at the top of your field of view.</div></div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">Always Place the Bend at the Top of Your View</div><div class="step-detail">The bend (point B, where the correction will be made) should always be positioned at the top of your field of view before starting. This places your holding tweezers and needle in the most natural and controlled position — with your hands above the work and your view unobstructed.</div></div></div>
+  </div>
+
+  <div class="callout gold"><strong>Why orientation matters:</strong> with the bend at the top of the field of view, both the holding tweezers and needle approach from above — the most stable and visible position. Working from an awkward angle increases the chance of creating a second bend or throwing the spring out of flat.</div>
+</div>
+
+<!-- 05 NEEDLE PLACEMENT RULES -->
+<div class="panel" id="p4">
+  <div class="ph">
+    <div class="ph-eye">In the Round · Section 05</div>
+    <h1><em>Needle Placement</em> Rules</h1>
+    <p>The distance between the holding tweezers and the needle, and the angle of the needle relative to the coil, are both critical. Both errors — too far and wrong angle — create new problems without correcting the original.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="fault-pair">
+    <div class="fp-card">
+      <div class="fp-head rose">If Needle Is Too Far From Tweezers</div>
+      <div class="fp-body">A second bend is likely to form <strong>without correcting the first bend</strong>. The coil between the needle and the tweezers bends at the wrong point, adding a new fault. This is the most common error in hairspring work.</div>
+    </div>
+    <div class="fp-card">
+      <div class="fp-head rose">If Needle Is Not Upright (Tilted)</div>
+      <div class="fp-body">The coil may be <strong>thrown out of flat</strong> when the round correction is made. The needle must be held vertically — perpendicular to the plane of the spring — so it is flat against the coil face, not angled into or away from the glass.</div>
+    </div>
+  </div>
+
+  <div class="needle-box">
+    <div class="needle-icon">◎</div>
+    <div class="needle-text">
+      <strong>Sharp bend → needle close to tweezers.</strong> The sharper the bend, the closer the needle must be placed to the holding tweezers to correct it without creating a second bend. A gradual curve can tolerate the needle being slightly further away — but when in doubt, keep the needle close.<br><br>
+      <strong>Tweezer pressure on glass.</strong> The spring must not be pressed too hard against the glass with the tweezers — this will throw the spring out of true in the flat as the coil is being corrected in the round. Light, steady holding pressure only.
+    </div>
+  </div>
+
+  <div class="callout amber"><strong>The coil moves beyond the target position and springs back.</strong> The corrected coil must be moved further than the desired final position — it will spring back partway when the needle is released. This elastic return means you overshoot and release, rather than trying to place the coil exactly where it needs to end up. Practice on a sacrificial spring first to develop the feel for this return behaviour.</div>
+</div>
+
+<!-- 06 EXAMPLE 1 -->
+<div class="panel" id="p5">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 06</div>
+    <h1>Example 1 — Close Point, <em>Pull Outward</em></h1>
+    <p>The most fundamental case: a close point between coils, with the bend located 90° back. The correction pulls the close coil outward.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head inward"><span class="ex-num inward">EXAMPLE 1</span><span class="ex-title">Close Point · Bend Inward</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Observation</div>
+          <div class="ex-text">One area of the spring shows coils <strong>closer together than the rest</strong>. This is point A — the maximum spacing error. The horizontal crosshair line is aligned through the centre of this closest point. The bend (point B) is therefore <strong>90° back from point A</strong> — placed at the top of the field of view.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Correction</div>
+          <div class="ex-text">Hold the spring with the holding tweezers on the <strong>good side of the bend at point C</strong> (just outside the bend, on the side with correct spacing). Place the needle on the <strong>inside of the coil</strong> at the bend. <em>Pull the coil outward</em> in the direction of the arrow until the spacing matches the other coils — moving beyond the target position to allow for spring-back.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">Correcting one bend will correct the coil for a couple of turns — if there are no other bends in the spring, a single correction opens up the close spacing and the improvement propagates outward through the nearby coils naturally.</div>
+</div>
+
+<!-- 07 EXAMPLE 2 -->
+<div class="panel" id="p6">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 07</div>
+    <h1>Example 2 — Close <em>&amp; Wide Point, Push Out</em></h1>
+    <p>A hairspring showing both a close point and a wide point on opposite sides — both caused by the same single bend. Correcting the bend corrects both spacing errors simultaneously.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head inward"><span class="ex-num inward">EXAMPLE 2</span><span class="ex-title">Close and Wide Points from One Bend</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Observation</div>
+          <div class="ex-text">The spring shows <strong>both a close point and a wide point</strong> between coils. When centred on the crosshair with the horizontal line through the centre of the wide-and-closed area, the bend is determined to be at point A. Focus the horizontal index line on the centre of the closed or open area — whichever is most pronounced.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Correction</div>
+          <div class="ex-text">Grasp the spring at point A with the tweezers. Use the needle to <strong>push the coil outward</strong> near the tweezers to correct the close spacing. The wide space on the opposite side will <em>also be corrected simultaneously</em> — both errors share the same root cause. One correction, two apparent faults resolved.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout sage"><strong>One bend creates two apparent faults</strong> — close on one side, wide on the other. This can mislead a beginner into thinking there are two problems requiring two corrections. There is only one bend. Correcting it resolves both spacing errors at once.</div>
+</div>
+
+<!-- 08 EXAMPLE 3 -->
+<div class="panel" id="p7">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 08</div>
+    <h1>Example 3 — Bent Outward, <em>Push In</em></h1>
+    <p>The opposite of Example 2. The coil is bent outward rather than inward — the wide point is where Example 2 had the close point. The correction is a push inward instead of a pull outward.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head outward"><span class="ex-num outward">EXAMPLE 3</span><span class="ex-title">Bent Outward — Opposite of Example 2</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Observation</div>
+          <div class="ex-text">The coil is <strong>bent outward at point A</strong> — the opposite of Example 2. The wide point is now at the location that was the close point before. The bend is still 90° from the maximum spacing error, and the setup procedure is identical.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Correction</div>
+          <div class="ex-text">Hold the spring at point A. Use the needle to <em>push the coil inward</em> — closing the wide space, which will simultaneously open the closed space on the opposite side. The direction of needle movement reverses; everything else about the procedure is the same as Example 2.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fault-pair">
+    <div class="fp-card">
+      <div class="fp-head rose">Coil Bent Inward (Example 2 style)</div>
+      <div class="fp-body">Close spacing at the bend location, wide spacing opposite. Correction: <strong>push coil outward</strong> near the tweezers at the bend point.</div>
+    </div>
+    <div class="fp-card">
+      <div class="fp-head sage">Coil Bent Outward (Example 3 style)</div>
+      <div class="fp-body">Wide spacing at the bend location, close spacing opposite. Correction: <strong>push coil inward</strong> at the bend point to close the wide space.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 09 EXAMPLE 4 -->
+<div class="panel" id="p8">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 09</div>
+    <h1>Example 4 — Bend in <em>Middle of Body</em></h1>
+    <p>When the bend is not on the outermost or innermost coil but buried in the body of the spring, identifying which coil carries the bend requires tracing from a known-good starting point.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head both"><span class="ex-num both">EXAMPLE 4</span><span class="ex-title">Bend on 4th Coil — Tracing Required</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Identification Challenge</div>
+          <div class="ex-text">The bend appears to be at either point A or point B at first glance. <strong>The only way to determine the true location</strong> is to start inside the spring where the coil spaces are normal, then trace the spaces outward toward the outside. When the spacing starts opening or closing, the bend is at that point — not further out.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Correction</div>
+          <div class="ex-text">Hold the spring with the tweezers at the bend location. <em>Pull the coil outward</em> to open up the close space — the wide space on the opposite side will also be reduced by the same correction. Always confirm the exact coil by tracing before touching anything.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout amber"><strong>Tracing rule for interior bends:</strong> start where spacing is correct (usually near the collet) and work outward. The first point where spacing starts to deviate is the bend location. A bend that appears to be at point B (further out) is never the true bend if spacing was already off at point A (further in).</div>
+</div>
+
+<!-- 10 EXAMPLE 5 -->
+<div class="panel" id="p9">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 10</div>
+    <h1>Example 5 — <em>Opposite of Example 4</em></h1>
+    <p>The same interior-bend scenario as Example 4, but the coil is bent in the opposite direction — wide spacing where Example 4 had close, requiring a push in rather than pull out.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head outward"><span class="ex-num outward">EXAMPLE 5</span><span class="ex-title">Interior Bend — Wide Space, Push Inward</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Observation</div>
+          <div class="ex-text">A wide space exists in the body of the spring where Example 4 had a close space. Locate the bend by tracing from inside outward — the same method as Example 4. The bend is found at the point where spacing first starts to deviate.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Correction</div>
+          <div class="ex-text">Hold the spring with the tweezers <strong>next to the bend, not on the bend</strong>. Use the needle to <em>push the coil inward</em> to close the wide space — this simultaneously opens the close space on the other side. The "next to, not on" placement of the tweezers is the key positional detail for this type of correction.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>"Next to the bend, not on the bend"</strong> — in Examples 4 and 5, the tweezers are positioned adjacent to the bend rather than gripping at the exact bend point. This ensures the correction force is applied accurately to close or open the specific spacing error without the tweezer jaw itself creating a new problem at the grip point.</div>
+</div>
+
+<!-- 11 EXAMPLE 6 — TWO BENDS -->
+<div class="panel" id="p10">
+  <div class="ph">
+    <div class="ph-eye">Worked Example · Section 11</div>
+    <h1>Example 6 — Two Bends, <em>Inside First</em></h1>
+    <p>When two bends exist in the same spring, the order of correction matters. The rule for two-bend springs determines which to address first based on where the bends are located relative to the centre.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="example-list">
+    <div class="example-card">
+      <div class="example-head double"><span class="ex-num double">EXAMPLE 6</span><span class="ex-title">Two Bends — 3rd and 5th Coil from Outside</span></div>
+      <div class="example-body">
+        <div class="ex-col">
+          <div class="ex-col-label">Situation</div>
+          <div class="ex-text">Bends on the <strong>3rd and 5th coils from the outside</strong>. Both bends are closer to the outside of the spring. When two bends are present, correcting the outer one first would change the tension distribution and make the inner one harder to judge accurately.</div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-col-label">Order Rule &amp; Correction</div>
+          <div class="ex-text">Because both bends are toward the outside: <strong>correct the inside bend first</strong>, then correct the outside bend. If both bends were toward the centre of the spring, the rule reverses: work from the outside toward the centre. Each bend is corrected individually using the appropriate technique from the previous examples.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cg-card"><div class="cg-head teal">Both Bends Toward Outside</div><div class="cg-body">Work <strong>inside → outside</strong>. Correct the bend nearer the centre first. Then correct the bend closer to the outer coil.</div></div>
+    <div class="cg-card"><div class="cg-head teal">Both Bends Toward Centre</div><div class="cg-body">Work <strong>outside → inside</strong>. Correct the bend nearer the outer coil first. Then correct the bend closer to the centre.</div></div>
+    <div class="cg-card"><div class="cg-head gold">Why the Order Matters</div><div class="cg-body">Correcting the outer bend first changes the coil spacing context for the inner bend — the inner correction would then need to account for the change made by the outer correction. Starting with the bend that has more coils to influence allows the correction to propagate naturally before the second correction is made.</div></div>
+  </div>
+</div>
+
+<!-- 12 WHAT OUT OF FLAT MEANS -->
+<div class="panel" id="p11">
+  <div class="ph">
+    <div class="ph-eye">In the Flat · Section 12</div>
+    <h1>What <em>"Out of Flat"</em> Means</h1>
+    <p>A hairspring true in the round can still be out of flat. These are two independent properties and both must be correct for the spring to function properly.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="cg">
+    <div class="cg-card"><div class="cg-head teal">True in the Round</div><div class="cg-body">All coil <strong>spacings are equal</strong> — the spring forms a geometrically correct spiral when viewed from above.</div></div>
+    <div class="cg-card"><div class="cg-head teal">True in the Flat</div><div class="cg-body">All coils lie on the <strong>same plane</strong> — no coil is higher or lower than its neighbours when viewed from the side.</div></div>
+    <div class="cg-card"><div class="cg-head rose">Out of Flat Effects</div><div class="cg-body">The spring does not work as efficiently as it should. High coils may <strong>foul on the balance cock or a wheel</strong> — the most serious consequence. Even without fouling, a non-planar spring produces positional rate differences.</div></div>
+  </div>
+
+  <div class="callout amber"><strong>Out of flat is caused by a twist in the spring material</strong> — not a bend in-plane like an out-of-round fault. The twist location is found differently: it is 180° from the point where the raised coil is at its greatest height above the others.</div>
+
+  <div class="rule-box">
+    <svg class="rule-svg" width="130" height="80" viewBox="0 0 130 80">
+      <text x="5" y="18" font-family="DM Mono" font-size="8" fill="rgba(64,160,200,.7)" letter-spacing="1">SIDE VIEW</text>
+      <!-- Flat coils -->
+      <line x1="10" y1="45" x2="60" y2="45" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <line x1="10" y1="55" x2="60" y2="55" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <line x1="10" y1="65" x2="60" y2="65" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <!-- High coil -->
+      <line x1="65" y1="30" x2="115" y2="30" stroke="rgba(192,104,120,.8)" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <line x1="65" y1="45" x2="115" y2="45" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <line x1="65" y1="55" x2="115" y2="55" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <line x1="65" y1="65" x2="115" y2="65" stroke="rgba(64,160,200,.5)" stroke-width="1.5"/>
+      <text x="72" y="26" font-family="DM Mono" font-size="7.5" fill="rgba(192,104,120,.8)" letter-spacing="1">HIGH COIL</text>
+      <text x="15" y="40" font-family="DM Mono" font-size="7.5" fill="rgba(64,160,200,.6)" letter-spacing="1">CORRECT</text>
+    </svg>
+    <div class="rule-text">
+      <div class="rule-title">Locating the Twist</div>
+      <div class="rule-body">Find the point where the raised coil is at its <strong>greatest height above the others</strong> — this is the visible symptom. The twist causing this is located exactly <strong>180° from that highest point</strong>. This is where the correction is made.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 13 TOOLS FOR FLAT -->
+<div class="panel" id="p12">
+  <div class="ph">
+    <div class="ph-eye">In the Flat · Section 13</div>
+    <h1>Tools for <em>Flat Correction</em></h1>
+    <p>Flat correction uses two tweezers working together rather than tweezers plus needle. The choice of tweezer style directly affects the quality of the correction.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="callout"><strong>Two tweezers of the same style and shape.</strong> Both tweezers should have tips that are the same distance apart when held in working position — usually only a couple of millimetres. The same finger pressure should close both. Matched tweezers allow equal, predictable control from both hands.</div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-name">Elgin/Dumont Flat Tweezers</div>
+      <div class="tool-sub">Preferred style for flat work</div>
+      <div class="tool-body">Small body that fits well in the hand. Points shaped so that when in use, <strong>the side of the point is vertical and at a right angle to the coil</strong>. This causes the twist correction to be made square with the coil. If the tweezer point is at an angle to the coil, the coil is likely to become bent where it is twisted and move in an unintended direction.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Dumont #6 Style (Second Pair)</div>
+      <div class="tool-sub">Alternative — same as used in round work</div>
+      <div class="tool-body">Some watchmakers prefer using a second pair of the same holding tweezers used for round work. Consistency of feel between the two hands can be an advantage. The key requirement remains the same: <strong>the tip must contact the coil perpendicular to its length</strong> to make a square twist correction.</div>
+    </div>
+  </div>
+
+  <div class="warn"><span class="warn-icon">⚠</span><div class="warn-text"><strong>A steady hand and super-light touch are essential for flat correction.</strong> Of the two hairspring truing operations, flat correction is the more physically demanding — both hands work simultaneously on adjacent coils. Rushed or heavy contact will create new problems.</div></div>
+</div>
+
+<!-- 14 FLAT CORRECTION PROCEDURE -->
+<div class="panel" id="p13">
+  <div class="ph">
+    <div class="ph-eye">In the Flat · Section 14</div>
+    <h1>The Flat Correction <em>Procedure</em></h1>
+    <p>Flat correction is a three-movement operation: locate the twist, tilt the spring body, and pinch the high coil down to level. The tilting step is critical and counter-intuitive — it is what prevents the correction from creating a new problem.</p>
+    <div class="ph-rule"></div>
+  </div>
+
+  <div class="step-list">
+    <div class="step-item"><div class="step-num">1</div><div class="step-body"><div class="step-title">Centre and Identify the Twist Location</div><div class="step-detail">Centre the hairspring on the reticle crosshair intersection. The twist is at 180° from the point where the raised coil is at its greatest height. The corrective work is done at this twist location. You can use the crosshair to find this point precisely, or eyeball it if comfortable.</div></div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-body"><div class="step-title">First Tweezer — Grasp the Bent Coil Next to the Twist</div><div class="step-detail">With the stationary first tweezer, grasp the bent (high) coil immediately adjacent to where the twist is located. This first tweezer becomes the anchor point for the correction. Hold it steady — do not move it until the second tweezer has completed the correction.</div></div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-body"><div class="step-title">Tilt the Body of the Spring Slightly Off the Glass</div><div class="step-detail"><strong>This step is critical.</strong> After the first tweezer is in place, tilt the body of the spring slightly upward off the glass surface. This creates clearance so the high coil can be bent downward without being pressed against the glass. If this tilting is skipped, the high coil will be forced against the glass when the second tweezer closes it down — causing it to go sideways ("wonky") rather than level.</div></div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-body"><div class="step-title">Second Tweezer — Pinch the High Coil Down to Level</div><div class="step-detail">Bring the second tweezer in to <strong>pinch the high coil down level with the body of the spring</strong>. Keep the coil centred over the body of the spring during this operation — it must not shift laterally as it is pressed down. The coil should end up on the same plane as its neighbours.</div></div></div>
+  </div>
+
+  <div class="callout sage"><strong>This method applies regardless of where in the body of the spring the twist is located</strong> — innermost coil, outermost coil, or anywhere in between. The same three-step sequence (grasp, tilt, pinch down) is used every time. Only the position of the first tweezer changes; the technique does not.</div>
+
+  <div class="callout gold"><strong>Order when both flat and round corrections are needed:</strong> there is no absolute rule in the source, but in practice it is generally recommended to true the spring in the round first, then true in the flat — as flat corrections can disturb the round geometry. Inspect and re-verify round trueness after completing any flat corrections.</div>
+</div>
+
+</main>
+</div>
+<script>
+function nav(el,id){
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  if(window.innerWidth<=820)document.querySelector('.sidebar').classList.remove('open');
+  document.querySelector('.main').scrollTop=0;
+}
+</script>
+</body>
+</html>
